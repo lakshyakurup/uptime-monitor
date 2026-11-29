@@ -1,27 +1,32 @@
-<svg width="680" height="180" viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" font-family="Fira Code, monospace">
-  <rect width="680" height="180" rx="12" fill="#0a0a0a" stroke="#333"/>
-  <text x="20" y="28" fill="#ff2a2a" font-size="14">$ uptime-monitor --latency</text>
-  <text x="20" y="50" fill="#888" font-size="12">Sample response times (ms) · last check run</text>
-
-  <!-- Simple animated bars for latency -->
-  <text x="30" y="95" fill="#ccc" font-size="12">github</text>
-  <rect x="100" y="85" width="12" height="0" fill="#ff2a2a" rx="3">
-    <animate attributeName="height" values="0;55;55;0" keyTimes="0;0.3;0.8;1" dur="5s" repeatCount="indefinite"/>
-    <animate attributeName="y" values="140;85;85;140" keyTimes="0;0.3;0.8;1" dur="5s" repeatCount="indefinite"/>
-  </rect>
-
-  <text x="160" y="95" fill="#ccc" font-size="12">google</text>
-  <rect x="230" y="85" width="12" height="0" fill="#ff5555" rx="3">
-    <animate attributeName="height" values="0;35;35;0" keyTimes="0;0.3;0.8;1" begin="0.3s" dur="5s" repeatCount="indefinite"/>
-    <animate attributeName="y" values="140;105;105;140" keyTimes="0;0.3;0.8;1" begin="0.3s" dur="5s" repeatCount="indefinite"/>
-  </rect>
-
-  <text x="300" y="95" fill="#ccc" font-size="12">httpbin</text>
-  <rect x="380" y="85" width="12" height="0" fill="#ff7777" rx="3">
-    <animate attributeName="height" values="0;70;70;0" keyTimes="0;0.3;0.8;1" begin="0.6s" dur="5s" repeatCount="indefinite"/>
-    <animate attributeName="y" values="140;70;70;140" keyTimes="0;0.3;0.8;1" begin="0.6s" dur="5s" repeatCount="indefinite"/>
-  </rect>
-
-  <text x="450" y="140" fill="#666" font-size="12">Lower bar = faster response</text>
-  <text x="20" y="170" fill="#666" font-size="11">Timeout: 5s · User-Agent spoofed · Pure stdlib</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-labelledby="t d">
+  <title id="t">Response time by endpoint</title>
+  <desc id="d">Bar chart: github.com 142.3 ms, google.com 89.1 ms, httpbin.org 210.7 ms. Sample data.</desc>
+  <rect width="900" height="310" rx="12" fill="#0f1720"/>
+  <text x="32" y="40" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Response Time by Endpoint (ms)</text>
+  <g stroke="#2a3644" stroke-width="1">
+    <line x1="220" y1="64" x2="220" y2="236"/>
+    <line x1="344" y1="64" x2="344" y2="236"/>
+    <line x1="468" y1="64" x2="468" y2="236"/>
+    <line x1="592" y1="64" x2="592" y2="236"/>
+    <line x1="716" y1="64" x2="716" y2="236"/>
+    <line x1="840" y1="64" x2="840" y2="236"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#9fb0c0" text-anchor="middle">
+    <text x="220" y="256">0</text><text x="344" y="256">50</text><text x="468" y="256">100</text>
+    <text x="592" y="256">150</text><text x="716" y="256">200</text><text x="840" y="256">250</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#e6edf3">
+    <text x="204" y="97" text-anchor="end">github.com</text>
+    <text x="204" y="152" text-anchor="end">google.com</text>
+    <text x="204" y="207" text-anchor="end">httpbin.org</text>
+  </g>
+  <rect x="220" y="78" width="353" height="30" rx="3" fill="#ff9900"/>
+  <rect x="220" y="133" width="221" height="30" rx="3" fill="#2ecc71"/>
+  <rect x="220" y="188" width="523" height="30" rx="3" fill="#ff9900"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#ffffff">
+    <text x="581" y="98">142.3</text>
+    <text x="449" y="153">89.1</text>
+    <text x="751" y="208">210.7</text>
+  </g>
+  <text x="32" y="292" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6b7c8c">Illustrative sample data · green = fastest, amber = slower</text>
 </svg>
