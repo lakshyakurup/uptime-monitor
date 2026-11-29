@@ -1,0 +1,24 @@
+<svg width="680" height="160" viewBox="0 0 680 160" xmlns="http://www.w3.org/2000/svg" font-family="Fira Code, monospace">
+  <rect width="680" height="160" rx="12" fill="#0a0a0a" stroke="#333"/>
+  <text x="20" y="28" fill="#ff2a2a" font-size="14">$ toolkit --pipeline</text>
+
+  <!-- Pipeline stages -->
+  <rect x="30" y="60" width="130" height="50" rx="8" fill="#1a1a1a" stroke="#ff2a2a"/>
+  <text x="50" y="90" fill="#ff2a2a" font-size="13">1. Check URLs</text>
+
+  <text x="175" y="90" fill="#ff2a2a" font-size="18">→</text>
+
+  <rect x="210" y="60" width="150" height="50" rx="8" fill="#1a1a1a" stroke="#ff5555"/>
+  <text x="225" y="90" fill="#ff5555" font-size="13">2. Notify Summary</text>
+
+  <text x="375" y="90" fill="#ff2a2a" font-size="18">→</text>
+
+  <rect x="410" y="60" width="150" height="50" rx="8" fill="#1a1a1a" stroke="#ff7777"/>
+  <text x="430" y="90" fill="#ff7777" font-size="13">3. Organize Files</text>
+
+  <text x="575" y="90" fill="#ff2a2a" font-size="18">→</text>
+
+  <text x="600" y="90" fill="#2ecc71" font-size="13">Done</text>
+
+  <text x="30" y="140" fill="#666" font-size="12">run_toolkit.py orchestrates the full flow · outputs land in ./workspace</text>
+</svg>

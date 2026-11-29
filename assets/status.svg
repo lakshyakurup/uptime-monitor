@@ -1,0 +1,31 @@
+<svg width="680" height="210" viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" font-family="Fira Code, monospace">
+  <rect width="680" height="210" rx="12" fill="#0a0a0a" stroke="#333"/>
+  <text x="20" y="28" fill="#ff2a2a" font-size="14">$ uptime-monitor --status</text>
+  <text x="20" y="50" fill="#888" font-size="12">HTTP health checks · targets.txt · zero external deps</text>
+
+  <text x="20" y="90" fill="#ccc" font-size="13">github.com</text>
+  <rect x="180" y="80" width="320" height="12" rx="6" fill="#1a1a1a"/>
+  <rect x="180" y="80" width="0" height="12" rx="6" fill="#2ecc71">
+    <animate attributeName="width" values="0;300;300;0" keyTimes="0;0.3;0.85;1" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="520" y="90" fill="#2ecc71" font-size="13">ONLINE</text>
+
+  <text x="20" y="125" fill="#ccc" font-size="13">google.com</text>
+  <rect x="180" y="115" width="320" height="12" rx="6" fill="#1a1a1a"/>
+  <rect x="180" y="115" width="0" height="12" rx="6" fill="#2ecc71">
+    <animate attributeName="width" values="0;280;280;0" keyTimes="0;0.3;0.85;1" begin="0.4s" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="520" y="125" fill="#2ecc71" font-size="13">ONLINE</text>
+
+  <text x="20" y="160" fill="#ccc" font-size="13">httpbin.org</text>
+  <rect x="180" y="150" width="320" height="12" rx="6" fill="#1a1a1a"/>
+  <rect x="180" y="150" width="0" height="12" rx="6" fill="#2ecc71">
+    <animate attributeName="width" values="0;310;310;0" keyTimes="0;0.3;0.85;1" begin="0.8s" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <text x="520" y="160" fill="#2ecc71" font-size="13">ONLINE</text>
+
+  <circle cx="640" cy="30" r="6" fill="#ff2a2a">
+    <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="655" y="34" fill="#ff2a2a" font-size="12">LIVE</text>
+</svg>
