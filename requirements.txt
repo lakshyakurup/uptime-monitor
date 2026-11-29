@@ -1,1 +1,1 @@
-# No external dependencies required for this toolkit.
+PyYAML>=6.0

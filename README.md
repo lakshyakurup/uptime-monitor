@@ -1,115 +1,113 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0a0a,100:ff2a2a&height=180&section=header&text=Uptime%20Monitor&fontSize=50&animation=fadeIn&fontColor=ffffff" alt="header" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0a0a,100:ff2a2a&height=180&section=header&text=Uptime%20Monitor&fontSize=48&animation=fadeIn&fontColor=ffffff" alt="header" />
 
-# Uptime Monitor Automation Toolkit
+# Uptime Monitor v2
 
-**Lightweight Python toolkit** for HTTP uptime checks, notification summaries, and smart file organization.  
-Zero external dependencies · CLI-first · GitHub Actions ready.
+**Production-grade, multi-language uptime monitoring toolkit**
 
-[![Python](https://img.shields.io/badge/Python-3.10+-ff2a2a?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+Python · TypeScript · HTML/CSS/JS · Shell · Docker
+
+[![Python](https://img.shields.io/badge/Python-3.12-ff2a2a?style=for-the-badge&logo=python&logoColor=white)](python/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](ts/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](Dockerfile)
 [![License](https://img.shields.io/badge/License-MIT-ff2a2a?style=for-the-badge)](LICENSE)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-ff2a2a?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/main.yml)
-[![Deps](https://img.shields.io/badge/Dependencies-None-2ecc71?style=for-the-badge)](requirements.txt)
 
 </div>
 
 ---
 
-## Live Status Preview
+## Live Status
 
 <div align="center">
-  <img src="./assets/status.svg" alt="Uptime status card" width="100%" />
+  <img src="./assets/status.svg" alt="Status" width="100%" />
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="./assets/latency.svg" alt="Latency visualization" width="100%" />
+  <img src="./assets/latency.svg" alt="Latency" width="100%" />
 </div>
 
----
-
-## Pipeline Overview
+<br/>
 
 <div align="center">
-  <img src="./assets/pipeline.svg" alt="Toolkit pipeline" width="100%" />
+  <img src="./assets/pipeline.svg" alt="Pipeline" width="100%" />
 </div>
-
-| Stage | Script | What it does |
-|:------|:-------|:-------------|
-| **1. Check** | `uptime_checker.py` | Hits every URL in `targets.txt`, reports ONLINE/OFFLINE + latency |
-| **2. Notify** | `notification_summary.py` | Writes a clean status summary to a text file |
-| **3. Organize** | `organize_files.py` | Sorts files into type-based folders (safe, no overwrites) |
-| **Runner** | `run_toolkit.py` | Orchestrates the full flow into a workspace directory |
 
 ---
 
-## Features
+## What’s Inside
 
-- **Pure stdlib** — no `pip install` required for core functionality
-- **Configurable targets** — just edit `targets.txt` (one URL per line)
-- **Timeout-safe** — 5s timeout + spoofed User-Agent
-- **Dry-run mode** on the file organizer
-- **GitHub Actions** workflow already included
-- **Safe file moves** — never overwrites existing files (adds numeric suffix)
+| Layer | Language | Purpose |
+|:------|:---------|:--------|
+| **Core Checker** | Python | High-performance HTTP health checks + JSON API |
+| **Modern Checker** | TypeScript | Async/await version with the same config |
+| **Dashboard** | HTML + CSS + JS | Beautiful real-time status UI |
+| **Ops Scripts** | Shell | Install, check, serve helpers |
+| **Containers** | Docker | One-command deployment |
 
 ---
 
 ## Quick Start
 
+### 1. Install
+
 ```bash
-# Clone
 git clone https://github.com/lakshyakurup/uptime-monitor.git
 cd uptime-monitor
-
-# (Optional) virtualenv
-python3 -m venv .venv
-source .venv/bin/activate
-
-# No dependencies needed, but you can still run:
-pip install -r requirements.txt
+chmod +x scripts/*.sh
+./scripts/install.sh
 ```
 
-### Run a quick uptime check
+### 2. Run checks
 
 ```bash
-python3 scripts/uptime_checker.py
+# Python
+python3 python/checker.py
+
+# TypeScript
+cd ts && npx ts-node src/checker.ts
+
+# Or use the helper
+./scripts/check.sh
 ```
 
-Example output:
-```text
---- Running Uptime Monitor Checks ---
-[ONLINE] https://github.com - Status: 200 - Response Time: 142.3ms
-[ONLINE] https://google.com - Status: 200 - Response Time: 89.1ms
-[ONLINE] https://httpbin.org/status/200 - Status: 200 - Response Time: 210.7ms
-```
-
-### Full toolkit run
+### 3. Launch the dashboard
 
 ```bash
-python3 scripts/run_toolkit.py --targets targets.txt --workdir ./workspace
+./scripts/serve.sh
+# → http://localhost:8080
+# → http://localhost:8080/api/status  (JSON)
 ```
 
-### File organizer (standalone)
+### 4. Docker
 
 ```bash
-# Preview
-python3 scripts/organize_files.py ./sample_files --dry-run
-
-# Actually move
-python3 scripts/organize_files.py ./sample_files --destination ./organized
+docker compose up --build -d
+# Dashboard available at http://localhost:8080
 ```
 
-### Notification summary
+---
 
-```bash
-python3 scripts/notification_summary.py \
-  --output ./output/summary.txt \
-  --title "Daily Check" \
-  --message "All systems nominal" \
-  --status OK
+## Configuration
+
+Edit `config/targets.yaml`:
+
+```yaml
+check_interval_seconds: 60
+timeout_seconds: 5
+
+targets:
+  - name: GitHub
+    url: https://github.com
+    expected_status: 200
+  - name: My API
+    url: https://api.example.com/health
+    expected_status: 200
 ```
+
+Both the Python and TypeScript checkers read the same file.
 
 ---
 
@@ -117,46 +115,61 @@ python3 scripts/notification_summary.py \
 
 ```text
 uptime-monitor/
-├── .github/workflows/main.yml   # CI – runs uptime checker on push/PR
-├── assets/                      # Animated status & latency SVGs
+├── config/
+│   └── targets.yaml          # Single source of truth
+├── python/
+│   ├── checker.py            # Advanced CLI checker
+│   └── api.py                # Stdlib HTTP server + JSON API
+├── ts/
+│   ├── src/checker.ts        # TypeScript async checker
+│   ├── package.json
+│   └── tsconfig.json
+├── web/
+│   ├── index.html            # Dashboard
+│   ├── styles.css            # Dark theme UI
+│   └── app.js                # Live updates
 ├── scripts/
-│   ├── uptime_checker.py        # Core HTTP health checker
-│   ├── notification_summary.py  # Writes status summary
-│   ├── organize_files.py        # Type-based file sorter
-│   └── run_toolkit.py           # Full pipeline orchestrator
-├── sample_files/                # Demo files for the organizer
-├── output/                      # Generated summaries
-├── targets.txt                  # URLs to monitor (one per line)
-├── requirements.txt             # Empty on purpose (stdlib only)
-└── README.md
+│   ├── install.sh
+│   ├── check.sh
+│   └── serve.sh
+├── assets/                   # Animated SVGs
+├── Dockerfile
+├── docker-compose.yml
+└── .github/workflows/ci.yml  # Python + TS + Docker CI
 ```
 
 ---
 
-## Configuration
+## API
 
-Edit `targets.txt`:
-
-```text
-https://github.com
-https://google.com
-https://httpbin.org/status/200
-https://your-service.com/health
+```http
+GET /api/status
 ```
 
-The checker reads this file on every run.
+```json
+{
+  "results": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com",
+      "online": true,
+      "status_code": 200,
+      "latency_ms": 142.3,
+      "error": null
+    }
+  ]
+}
+```
 
 ---
 
-## GitHub Actions
+## CI
 
-A workflow is already set up:
+GitHub Actions runs on every push/PR and on a 6-hour schedule:
 
-- Triggers on every push / PR to `main`
-- Sets up Python 3.10
-- Runs `python scripts/uptime_checker.py`
-
-You can extend it later to post results as a PR comment or Slack notification.
+- Python checker
+- TypeScript checker
+- Docker image build
 
 ---
 
@@ -170,6 +183,6 @@ MIT © [Lakshya Kurup](https://github.com/lakshyakurup)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0a0a,100:ff2a2a&height=100&section=footer&animation=twinkling" width="100%" alt="footer" />
 
-**Built for reliability · Zero bloat · Fully transparent**
+**Multi-language · Zero bloat · Production ready**
 
 </div>

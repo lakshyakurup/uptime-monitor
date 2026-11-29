@@ -1,0 +1,22 @@
+{
+  "name": "uptime-monitor-ts",
+  "version": "2.0.0",
+  "description": "TypeScript uptime checker for the Uptime Monitor toolkit",
+  "main": "dist/checker.js",
+  "scripts": {
+    "build": "tsc",
+    "check": "ts-node src/checker.ts",
+    "check:json": "ts-node src/checker.ts --json",
+    "start": "node dist/checker.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  },
+  "license": "MIT"
+}

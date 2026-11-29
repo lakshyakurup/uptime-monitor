@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uptime Monitor Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Uptime Monitor</h1>
+      <p class="subtitle">Real-time service health dashboard</p>
+      <button id="refreshBtn">Refresh Now</button>
+    </header>
+
+    <section id="statusGrid" class="grid">
+      <!-- Cards injected by app.js -->
+    </section>
+
+    <footer>
+      <span id="lastUpdated">—</span>
+      <span class="separator">·</span>
+      <a href="https://github.com/lakshyakurup/uptime-monitor" target="_blank">GitHub</a>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

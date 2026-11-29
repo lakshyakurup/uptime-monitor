@@ -1,0 +1,19 @@
+# Uptime Monitor Targets
+# Add or remove services here
+
+check_interval_seconds: 60
+timeout_seconds: 5
+
+targets:
+  - name: GitHub
+    url: https://github.com
+    expected_status: 200
+  - name: Google
+    url: https://google.com
+    expected_status: 200
+  - name: HTTPBin
+    url: https://httpbin.org/status/200
+    expected_status: 200
+  - name: Example API
+    url: https://httpbin.org/get
+    expected_status: 200
